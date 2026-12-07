@@ -1,9 +1,8 @@
 <!doctype html>
 <!--
   FILE: index.html
-  PURPOSE: This is the root entry page for visitors who open the domain without /en/, /ar-eg/, or /ru/.
-  HOW IT WORKS: It redirects visitors to /en/ by default, while still showing manual language links if redirect fails.
-  CHANGE: Replace https://elforjanysmarthome.com/en/ with your real English URL after buying the domain.
+  PURPOSE: Root entry page and language fallback for visitors opening the domain.
+  HOW IT WORKS: It redirects visitors to the Egyptian Arabic page and keeps manual language links if redirect fails.
 -->
 <html lang="ar-EG">
 <head>
@@ -11,15 +10,16 @@
   <meta charset="utf-8">
   <!-- Makes the simple language fallback page responsive on phones. -->
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <!-- Basic title for the root redirect page. The language pages have the real SEO titles. -->
-  <title>El Forjany Automation</title>
+  <!-- Root title and description are a fallback; the language pages have their own SEO metadata. -->
+  <title>El Forjany Automation | Smart Home Services in Greater Cairo</title>
+  <meta name="description" content="Smart home automation and installation in Nasr City, New Cairo, Fifth Settlement, Madinaty, 6th of October and Sheikh Zayed.">
   <!-- Favicon, matches the language pages. -->
   <link rel="icon" type="image/png" sizes="32x32" href="assets/favicon-32.png">
   <link rel="apple-touch-icon" href="assets/apple-touch-icon.png">
   <!-- Redirects immediately to the Arabic version. -->
   <meta http-equiv="refresh" content="0; url=ar-eg/ar-eg.html">
-  <!-- Canonical says the default version is Arabic. Replace elforjanysmarthome.com with the real domain. -->
-  <link rel="canonical" href="https://elforjanysmarthome.com/ar-eg/">
+  <!-- Canonical points to the Arabic destination of this redirect page. -->
+  <link rel="canonical" href="https://elforjanysmarthome.com/ar-eg/ar-eg.html">
 </head>
 <body>
   <!-- Manual language links for users/search engines if automatic redirect does not happen. -->

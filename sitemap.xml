@@ -2,23 +2,28 @@
 <!--
   FILE: sitemap.xml
   PURPOSE: Gives Google a clean list of all important pages.
-  CHANGE BEFORE LAUNCH: Replace every https://elforjanysmarthome.com URL with the real domain.
+  IMPORTANT: Keep every URL synchronized with the canonical URLs in the site pages.
   HREFLANG: The xhtml:link rows tell Google which language versions belong together.
-  AFTER LAUNCH: Submit this exact file in Google Search Console as https://yourdomain.com/sitemap.xml.
+  Submit this file in Google Search Console as https://elforjanysmarthome.com/sitemap.xml.
 -->
 <urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">
-  <!-- English page URL and its alternate language versions. -->
+  <!-- English page URL and its alternate language version. -->
   <url>
-    <loc>https://elforjanysmarthome.com/en/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elforjanysmarthome.com/en/" />
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://elforjanysmarthome.com/ar-eg/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://elforjanysmarthome.com/ar-eg/" />
+    <loc>https://elforjanysmarthome.com/en/en.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elforjanysmarthome.com/en/en.html" />
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://elforjanysmarthome.com/ar-eg/ar-eg.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elforjanysmarthome.com/ar-eg/ar-eg.html" />
   </url>
   <!-- Egyptian Arabic page URL and its alternate language versions. -->
   <url>
-    <loc>https://elforjanysmarthome.com/ar-eg/</loc>
-    <xhtml:link rel="alternate" hreflang="en" href="https://elforjanysmarthome.com/en/" />
-    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://elforjanysmarthome.com/ar-eg/" />
-    <xhtml:link rel="alternate" hreflang="x-default" href="https://elforjanysmarthome.com/ar-eg/" />
+    <loc>https://elforjanysmarthome.com/ar-eg/ar-eg.html</loc>
+    <xhtml:link rel="alternate" hreflang="en" href="https://elforjanysmarthome.com/en/en.html" />
+    <xhtml:link rel="alternate" hreflang="ar-EG" href="https://elforjanysmarthome.com/ar-eg/ar-eg.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://elforjanysmarthome.com/ar-eg/ar-eg.html" />
   </url>
+  <url><loc>https://elforjanysmarthome.com/areas/nasr-city/</loc></url>
+  <url><loc>https://elforjanysmarthome.com/areas/new-cairo/</loc></url>
+  <url><loc>https://elforjanysmarthome.com/areas/madinaty/</loc></url>
+  <url><loc>https://elforjanysmarthome.com/areas/6th-of-october/</loc></url>
+  <url><loc>https://elforjanysmarthome.com/areas/sheikh-zayed/</loc></url>
 </urlset>

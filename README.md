@@ -3,11 +3,12 @@
 This project is a static multilingual landing page for a smart home installation business.
 It is designed to look premium, capture leads, and rank locally in Google for smart home installation services.
 
-The site has three real language pages:
+The site currently has two language pages:
 
-- `/en/` English
-- `/ar-eg/` Egyptian Arabic, right-to-left layout
-- `/ru/` Russian
+- `en/en.html` English
+- `ar-eg/ar-eg.html` Egyptian Arabic, right-to-left layout
+
+Five location pages under `areas/` target selected Greater Cairo service areas.
 
 The site does not need a database or complicated hosting. It can run on Netlify, Cloudflare Pages, GitHub Pages, Vercel, cPanel hosting, or almost any static server.
 
@@ -17,13 +18,13 @@ The site does not need a database or complicated hosting. It can run on Netlify,
 
 ```text
 smart-home-landing/
-  index.html              Root redirect page. Sends visitors to /en/ by default.
-  en/index.html           English page, English SEO, English visible text.
-  ar-eg/index.html        Egyptian Arabic page, Arabic SEO, RTL layout.
-  ru/index.html           Russian page, Russian SEO, Russian visible text.
+  index.html              Root redirect page. Sends visitors to the Arabic page.
+  en/en.html              English page, English SEO, English visible text.
+  ar-eg/ar-eg.html        Egyptian Arabic page, Arabic SEO, RTL layout.
+  areas/                  Five location-specific Greater Cairo landing pages.
   assets/styles.css       All colors, layout, animations, spacing, mobile design.
   assets/script.js        Mobile menu, scroll animation, smart-home configurator, hero slider, WhatsApp link.
-  assets/logo-mark.png    The real logo icon (transparent), used in the header on all 3 pages.
+  assets/logo-mark.png    The real logo icon (transparent), used in the site header.
   assets/favicon-32.png, favicon-16.png, apple-touch-icon.png   Browser tab / home-screen icons.
   sitemap.xml             SEO sitemap with all language URLs.
   robots.txt              Tells Google it can crawl the site and where the sitemap is.
@@ -53,8 +54,8 @@ All files are heavily commented. Your friend can open any file and read the comm
 - **Micro-interactions.** Buttons have a subtle hover "shine" sweep; cards lift and glow slightly on
   hover; the whole page has a barely-visible grain texture for a tactile feel (`body:after` in
   `styles.css` — safe to delete if you want a simpler/faster page).
-- **SEO additions.** Each page now has a full `robots` directive, complete Open Graph + Twitter Card
-  tags, an `og:locale`/`og:locale:alternate` set for the 3 languages, a preloaded LCP image for
+- **SEO additions.** The language pages have a full `robots` directive, complete Open Graph + Twitter Card
+  tags and language alternates. Local landing pages have matching canonical/Open Graph URLs, a preloaded LCP image for
   faster hero rendering, and a `FAQPage` JSON-LD block that mirrors the visible FAQ section (this can
   make Google show the FAQ as an expandable rich result directly in search).
 - **Floating WhatsApp button.** A fixed button in the bottom-left corner of every page (`.whatsapp-float`
@@ -78,7 +79,7 @@ Search the whole folder for these placeholder values and replace them:
 | `201000000000` (already replaced with `201014658383` site-wide) | Update again here if the WhatsApp number ever changes |
 | Stock Unsplash image URLs | Real photos of installations, rooms, devices, or team |
 | Starting prices | Real starting prices or remove prices completely |
-| Service area `Egypt` | City/area actually served, for example Cairo, New Cairo, Sheikh Zayed, Hurghada, etc. |
+| Service area | Nasr City, New Cairo/Fifth Settlement, Madinaty, 6th of October, Sheikh Zayed, and Greater Cairo. Do not imply service throughout Egypt. |
 
 Important: if prices are not stable, use text like `custom quote after free visit` instead of exact numbers.
 
@@ -92,14 +93,14 @@ Each language has its own page.
 Edit:
 
 ```text
-en/index.html
+en/en.html
 ```
 
 ### Egyptian Arabic text
 Edit:
 
 ```text
-ar-eg/index.html
+ar-eg/ar-eg.html
 ```
 
 The Arabic page uses:
@@ -110,13 +111,6 @@ The Arabic page uses:
 ```
 
 Keep `dir="rtl"` so Arabic displays right-to-left.
-
-### Russian text
-Edit:
-
-```text
-ru/index.html
-```
 
 ---
 
@@ -131,9 +125,9 @@ El Forjany Automation
 
 Replace it in:
 
-- `en/index.html`
-- `ar-eg/index.html`
-- `ru/index.html`
+- `en/en.html`
+- `ar-eg/ar-eg.html`
+- `areas/<location>/index.html`
 - `index.html`
 - JSON-LD schema inside each language page
 - Footer text
@@ -165,14 +159,14 @@ The real number, **+20 101 465 8383**, is now wired into four places. If it ever
 all four:
 
 1. **Floating WhatsApp button** — the round green button fixed to the bottom-left of every page.
-   Search each language page (`en/index.html`, `ar-eg/index.html`, `ru/index.html`) for:
+   Search both language pages (`en/en.html` and `ar-eg/ar-eg.html`) for:
 
    ```text
    <a class="whatsapp-float" href="https://wa.me/201014658383"
    ```
 
 2. **WhatsApp card in the contact section** — the clickable "WhatsApp" card next to the booking
-   form. Same three files, search for:
+   form. Both language pages, search for:
 
    ```text
    href="https://wa.me/201014658383"
@@ -265,12 +259,6 @@ Example Arabic:
 
 ```html
 alt="تركيب إضاءة ذكية في شقة في القاهرة"
-```
-
-Example Russian:
-
-```html
-alt="Установка умного освещения в квартире в Каире"
 ```
 
 Good alt text helps accessibility and image SEO.
@@ -402,7 +390,7 @@ SEO is not one single file. It is spread across several important places.
 Inside each language page:
 
 ```html
-<title>Smart Home Installation in Egypt | Free Smart Home Consultation</title>
+<title>Smart Home Installation in Greater Cairo | El Forjany Automation</title>
 ```
 
 This is one of the most important SEO fields.
@@ -429,7 +417,7 @@ The H1 should be clear and relevant.
 Inside each language page:
 
 ```html
-<link rel="canonical" href="https://elforjanysmarthome.com/en/">
+<link rel="canonical" href="https://elforjanysmarthome.com/en/en.html">
 ```
 
 Replace `elforjanysmarthome.com` with the real domain.
@@ -438,10 +426,9 @@ Replace `elforjanysmarthome.com` with the real domain.
 Inside each language page:
 
 ```html
-<link rel="alternate" hreflang="en" href="https://elforjanysmarthome.com/en/">
-<link rel="alternate" hreflang="ar-EG" href="https://elforjanysmarthome.com/ar-eg/">
-<link rel="alternate" hreflang="ru" href="https://elforjanysmarthome.com/ru/">
-<link rel="alternate" hreflang="x-default" href="https://elforjanysmarthome.com/en/">
+<link rel="alternate" hreflang="en" href="https://elforjanysmarthome.com/en/en.html">
+<link rel="alternate" hreflang="ar-EG" href="https://elforjanysmarthome.com/ar-eg/ar-eg.html">
+<link rel="alternate" hreflang="x-default" href="https://elforjanysmarthome.com/ar-eg/ar-eg.html">
 ```
 
 This tells Google these are language versions of the same service page.
@@ -464,9 +451,20 @@ Inside each language page:
 <script type="application/ld+json">...</script>
 ```
 
-This tells Google the site is a local home/smart-home service business and that the first consultation is free.
+The main pages identify the organization and its smart-home service areas. They list only the selected
+Greater Cairo areas; they do not publish a physical address or claim coverage throughout Egypt.
 
-### H) Sitemap
+### H) Location landing pages
+The five location-specific pages have unique content, matching canonical and Open Graph URLs, English
+and Arabic area names, and links back to both language versions of the main services page:
+
+- `areas/nasr-city/index.html`
+- `areas/new-cairo/index.html`
+- `areas/madinaty/index.html`
+- `areas/6th-of-october/index.html`
+- `areas/sheikh-zayed/index.html`
+
+### I) Sitemap
 Edit:
 
 ```text
@@ -502,8 +500,12 @@ Do not stuff keywords randomly. Use them naturally in headings, paragraph text, 
 
 ### English keywords
 
-- smart home installation Egypt
-- smart home installer Cairo
+- smart home installation Nasr City
+- smart home installation New Cairo
+- smart home systems Madinaty
+- smart home automation 6th of October
+- smart home installation Sheikh Zayed
+- smart home installer Greater Cairo
 - home automation installation
 - smart lighting installation
 - smart lock installation
@@ -524,18 +526,11 @@ Do not stuff keywords randomly. Use them naturally in headings, paragraph text, 
 - تركيب كاميرات مراقبة
 - تركيب أجهزة المنزل الذكي
 - معاينة سمارت هوم مجانية
-
-### Russian keywords
-
-- установка умного дома
-- умный дом Египет
-- умный дом Каир
-- монтаж умного дома
-- установка умного освещения
-- установка умного замка
-- установка камер видеонаблюдения
-- настройка Alexa
-- автоматизация дома
+- تركيب سمارت هوم مدينة نصر
+- تركيب سمارت هوم القاهرة الجديدة والتجمع الخامس
+- أنظمة سمارت هوم مدينتي
+- أتمتة المنزل مدينة 6 أكتوبر
+- تركيب سمارت هوم مدينة الشيخ زايد
 
 ---
 
@@ -640,7 +635,7 @@ Steps:
 4. Use manual deploy / drag and drop.
 5. Drag the whole `smart-home-landing` folder or upload the zip if Netlify accepts it.
 6. Netlify gives a temporary URL.
-7. Test `/en/`, `/ar-eg/`, `/ru/`.
+7. Test `/en/en.html`, `/ar-eg/ar-eg.html`, and the `/areas/` pages.
 8. Add custom domain in Netlify.
 9. Update DNS records as Netlify tells you.
 10. Wait for HTTPS certificate to finish.
@@ -690,15 +685,15 @@ Steps:
 4. Upload all files and folders from `smart-home-landing`.
 5. Make sure `index.html` is directly inside `public_html`.
 6. Visit the domain.
-7. Test `/en/`, `/ar-eg/`, `/ru/`.
+7. Test `/en/en.html`, `/ar-eg/ar-eg.html`, and the `/areas/` pages.
 
 Folder should look like this on the server:
 
 ```text
 public_html/index.html
-public_html/en/index.html
-public_html/ar-eg/index.html
-public_html/ru/index.html
+public_html/en/en.html
+public_html/ar-eg/ar-eg.html
+public_html/areas/
 public_html/assets/styles.css
 public_html/assets/script.js
 public_html/sitemap.xml
@@ -792,16 +787,16 @@ Use this if you change the Google Form's questions and need to reconnect the sit
    for the date/time question specifically, the hidden inputs in dev tools are the accurate source —
    the link uses a different combined format that doesn't match what real submissions need.)
 6. Update the relevant `name="entry.NNNNNNN"` attribute directly on the matching `<input>`/`<select>`/
-   `<textarea>` in `en/index.html`, `ar-eg/index.html`, and `ru/index.html` (all three use the same ids).
+   `<textarea>` in `en/en.html` and `ar-eg/ar-eg.html` (both use the same ids).
 7. For the date/time question, update the shared base number in the 5 hidden inputs
-   (`entry.BASE_year`, `_month`, `_day`, `_hour`, `_minute`) in the same three files.
+   (`entry.BASE_year`, `_month`, `_day`, `_hour`, `_minute`) in both language pages.
 8. Save, then submit a real test entry on the live site and confirm it appears in Google Forms'
    **Responses** tab.
 
 ### To use a completely different Google Form
 Replace the `action` URL on the `<form>` tag with
 `https://docs.google.com/forms/d/e/YOUR_NEW_FORM_ID/formResponse` (swap in the new form's own id,
-keep `/formResponse` at the end) in all three language pages, then repeat the entry-id steps above.
+keep `/formResponse` at the end) in both language pages, then repeat the entry-id steps above.
 
 ### Dropdown values stay in English on every language page
 The Place type and Preferred language dropdowns show localized text to visitors (e.g. "شقة" on the
@@ -828,9 +823,8 @@ https://yourdomain.com/sitemap.xml
 5. Use URL Inspection for:
 
 ```text
-https://yourdomain.com/en/
-https://yourdomain.com/ar-eg/
-https://yourdomain.com/ru/
+https://yourdomain.com/en/en.html
+https://yourdomain.com/ar-eg/ar-eg.html
 ```
 
 6. Request indexing.
@@ -889,7 +883,7 @@ The current site is a landing page. Later, add these pages for better SEO:
 /en/projects/
 ```
 
-Also create Arabic and Russian versions.
+Add Arabic translations for future service pages where useful.
 
 Each service page should include:
 
@@ -935,16 +929,16 @@ Before publishing:
 
 | Goal | File |
 |---|---|
-| Change English text | `en/index.html` |
-| Change Arabic text | `ar-eg/index.html` |
-| Change Russian text | `ru/index.html` |
+| Change English text | `en/en.html` |
+| Change Arabic text | `ar-eg/ar-eg.html` |
+| Change a location page | Its `areas/<location>/index.html` file |
 | Change colors/design | `assets/styles.css` |
 | Change animations/layout | `assets/styles.css` |
 | Change smart builder results | `assets/script.js` |
 | Change WhatsApp number (all 3 spots) | See section 5 |
 | Connect/reconnect the booking form to Google Forms | `name="entry...."` attributes in `#lead-form` (see section 17) |
 | Change the booking form's visible questions/labels | Each language `index.html`, `#lead-form` |
-| Change SEO title/description | Each language `index.html` |
+| Change SEO title/description | `en/en.html`, `ar-eg/ar-eg.html`, or the relevant location page |
 | Change sitemap URLs | `sitemap.xml` |
 | Change crawler sitemap location | `robots.txt` |
 | Change default language redirect | root `index.html` |
